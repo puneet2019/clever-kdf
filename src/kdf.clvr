@@ -1,0 +1,17 @@
+package kdf
+
+// HMAC-SHA-256 (RFC 2104), HKDF-SHA-256 (RFC 5869) and PBKDF2-HMAC-SHA-256 (RFC 8018 §5.2)
+// over `Secret<..>` data, in the layout of lib/crypto's `hash/` group (docs/DESIGN.md).
+//
+//   hmac_sha256(out, key, msg)                   hash/hmac.clvr
+//   hmac_sha256_verify(key, msg, tag)            hash/hmac.clvr
+//   hkdf_sha256_extract(prk, salt, ikm)          hash/hkdf.clvr
+//   hkdf_sha256_expand(out, prk, info)           hash/hkdf.clvr
+//   hkdf_sha256(out, salt, ikm, info)            hash/hkdf.clvr
+//   pbkdf2_sha256(out, password, salt, iterations) hash/pbkdf2.clvr
+//
+// Every export is @noabort(strict) and returns false, leaving its output untouched, when a
+// length or the iteration count is out of range. CleverLang callers import the functions
+// behind them (`hmacKey`, `hmacWith`, `hmac`, `hmacVerify`, `hkdfExtract`, `hkdfExpand`,
+// `hkdfExpandWith`, `pbkdf2`, `pbkdf2With`, `sha256Secret`) with `import kdf.*`.
+public import self.hash.*
