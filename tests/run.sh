@@ -26,9 +26,9 @@
 # rejects is an error. Expected outputs never come from the code under test: they are the
 # RFCs' vectors, the Python and OpenSSL 4.1.0 values recorded with them
 # (tests/vectors/README.md), and OpenSSL's in step 4.
-# The programs of steps 3 and 4 are built with --cgu 1: CleverLang 0.4.2 fails to build an
-# executable with a secret computation in more than one codegen unit ("use of undefined value
-# '@clv.stack.scrub'").
+# The programs of steps 3 and 4 hold secret computations in several modules and are built with the
+# default codegen units: CleverLang 0.4.2 failed to build such an executable unless it was given
+# --cgu 1 ("use of undefined value '@clv.stack.scrub'"), 0.4.3 does not; they are the test of it.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export CLEVER_TV=strict
@@ -104,7 +104,7 @@ kat() {
   local log=$1 want
   shift
   [[ -f tests/kat/main.clvr ]] || fail "tests/kat/main.clvr is missing (docs/DESIGN.md, \"Tests\")"
-  [[ -x $OUT/kat/kat ]] || (cd tests/kat && "../../$C" build --no-lock --cgu 1 -o "../../$OUT/kat") \
+  [[ -x $OUT/kat/kat ]] || (cd tests/kat && "../../$C" build --no-lock -o "../../$OUT/kat") \
     > "$OUT/kat.build.log" 2>&1 || { cat "$OUT/kat.build.log"; fail "clever build tests/kat"; }
   "$OUT/kat/kat" "$@" > "$log" 2>&1 || { cat "$log"; fail "tests/kat on $*"; }
   want=$(cat "$@" | grep -c '^name = ')
@@ -119,7 +119,7 @@ done
 kat "$OUT/kat.log" tests/vectors/hmac_sha256.tv tests/vectors/hkdf_sha256.tv \
   tests/vectors/pbkdf2_sha256.tv tests/vectors/scram_sha256.tv
 tail -1 "$OUT/kat.log" | sed 's/^/   kat: /'
-(cd tests/refusals && "../../$C" build --no-lock --cgu 1 -o "../../$OUT/refusals") > "$OUT/refusals.build.log" 2>&1 \
+(cd tests/refusals && "../../$C" build --no-lock -o "../../$OUT/refusals") > "$OUT/refusals.build.log" 2>&1 \
   || { cat "$OUT/refusals.build.log"; fail "clever build tests/refusals"; }
 "$OUT/refusals/refusals" > "$OUT/refusals.log" 2>&1 || { cat "$OUT/refusals.log"; fail "tests/refusals"; }
 tail -1 "$OUT/refusals.log" | sed 's/^/   refusals: /'
