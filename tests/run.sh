@@ -7,7 +7,8 @@
 #
 #  1. obligations: `clever check` and `clever fmt --check` of every source; `clever prove` of
 #     every file (each law proven, or listed in tests/tested_laws.txt and passing
-#     `clever test`; the list names no other law) and `clever laws --vacuity` of every file
+#     `clever test`; the list names no other law; tests/prover.sh: a prover that dies or
+#     reports too little is a failure) and `clever laws --vacuity` of every file
 #     under src/hash/; every export
 #     `@noabort(strict)`, exactly the lines of tests/noabort.expect;
 #     `clever c --require-noabort`; no `unsafe` in src/
@@ -46,6 +47,7 @@ step "obligations"
 for f in $SRCS; do $C check "$f" > /dev/null || fail "clever check $f"; done
 tfiles=$(ls tests/*/*.clvr 2> /dev/null || true)
 $C fmt --check $SRCS $tfiles || fail "clever fmt --check: run clever fmt on the files above"
+tests/prover.sh src/hash/hkdf.clvr "$OUT/prover" || fail "tests/prover.sh: tools/prove.sh takes a broken report for a proof"
 : > "$OUT/noabort.txt"
 : > "$OUT/tested.txt"
 for f in $SRCS; do
