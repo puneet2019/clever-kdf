@@ -1,7 +1,7 @@
 # clever-kdf
 
 HMAC-SHA-256 (RFC 2104), HKDF-SHA-256 (RFC 5869) and PBKDF2-HMAC-SHA-256 (RFC 8018) in pure
-CleverLang 0.4.3 or later (0 C implementation files, 0 `unsafe` in `src/`, no dependencies).
+CleverLang 0.5.0 or later (0 C implementation files, 0 `unsafe` in `src/`, no dependencies).
 
 You own every buffer. An HKDF or PBKDF2 output is as long as the slice you pass for it; an HMAC
 tag and an HKDF PRK are 32 bytes. Keys, passwords, prepared HMAC keys and derived keys are
@@ -54,9 +54,12 @@ fun main(io: Io): U8 {
 Build and run it from `demo/`. Success exits silently with status `0`.
 
 ```sh
-clever build --no-lock -o build
+CLEVER_ENGINE=lean clever build --no-lock -o build
 build/demo
 ```
+
+With a dependency outside the working directory (here `..`), CleverLang 0.5.0 needs
+`CLEVER_ENGINE=lean`: its native engine does not find one. The tests ran with that engine.
 
 For several derivations from one secret, make its HMAC key once with `hmacKey` and pass it to
 `hmacWith`, `hkdfExpandWith` or `pbkdf2With`. `hmacVerify` and `hmac_sha256_verify` compare a
