@@ -58,8 +58,9 @@ CLEVER_ENGINE=lean clever build --no-lock -o build
 build/demo
 ```
 
-With a dependency outside the working directory (here `..`), CleverLang 0.5.0 needs
-`CLEVER_ENGINE=lean`: its native engine does not find one. The tests ran with that engine.
+**Always build with `CLEVER_ENGINE=lean`.** Without it CleverLang 0.5.0 and 0.5.1 take their other
+engine, `native`, and say nothing. This package is tested with `lean` and does not support `native`:
+do not rely on the results of such a build.
 
 For several derivations from one secret, make its HMAC key once with `hmacKey` and pass it to
 `hmacWith`, `hkdfExpandWith` or `pbkdf2With`. `hmacVerify` and `hmac_sha256_verify` compare a
