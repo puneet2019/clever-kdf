@@ -21,7 +21,8 @@ specCh .. specCompress, its laws and its proofs of `round` and `compress`:
   github.com/cleverlang/cleverlang, lib/crypto/src/hash/sha256.clvr, commit 7fd6565a
   (Apache-2.0 WITH LLVM-exception; Copyright 2026 betterclever).
 The tool scripts tools/clever.sh, tools/heavy.sh and tools/prove.sh are clever-libs' (tools/heavy.sh
-and tools/prove.sh unchanged), and tools/dist.sh is adapted from its dist.sh:
+unchanged; tools/prove.sh also fails a report that names too few laws), and tools/dist.sh is
+adapted from its dist.sh:
   github.com/cleverlang/clever-libs, codecs/zstd/tools/, commit bad5ac5e
   (Apache-2.0 WITH LLVM-exception; Copyright 2026 betterclever).
 RFC 4231, 5869, 7914 and 7677 test vector excerpts (IETF Trust): tests/vectors/rfc/*.txt
